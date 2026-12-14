@@ -53,8 +53,8 @@ def area(name,pos,power,size,color):
 area('Key softbox',(-3,-5,6),1600,5,(1,.98,.9));area('Rim strip',(4,2,4),2100,4,(.9,.95,1));area('Front reflection',(1,-5,-1),850,3,(1,1,.9))
 d=bpy.data.cameras.new('Hero camera');camera=bpy.data.objects.new('Hero camera',d);s.collection.objects.link(camera);s.camera=camera;d.type='ORTHO';d.ortho_scale=7.3
 s.render.engine='CYCLES';s.cycles.samples=16 if GRAY else 32;s.cycles.use_denoising=True
-pref=bpy.context.preferences.addons['cycles'].preferences;pref.compute_device_type='OPTIX';pref.get_devices()
-for dev in pref.devices:dev.use=dev.type=='OPTIX'
+pref=bpy.context.preferences.addons['cycles'].preferences;pref.compute_device_type='HIP';pref.get_devices()
+for dev in pref.devices:dev.use=dev.type=='HIP'
 s.cycles.device='GPU';s.render.resolution_x=1000;s.render.resolution_y=700;s.render.resolution_percentage=100;s.render.film_transparent=True
 s.view_settings.view_transform='AgX'
 camera.location=(.5,-12,3.1);camera.rotation_euler=(-camera.location).to_track_quat('-Z','Y').to_euler()

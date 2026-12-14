@@ -13,7 +13,7 @@ yellow=bpy.data.materials['Acid yellow inner enamel'];bs=yellow.node_tree.nodes.
 nodes=dark.node_tree.nodes;links=dark.node_tree.links;noise=nodes.new('ShaderNodeTexNoise');noise.inputs['Scale'].default_value=180;noise.inputs['Roughness'].default_value=.65
 bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.13;bump.inputs['Distance'].default_value=.008;links.new(noise.outputs['Fac'],bump.inputs['Height']);links.new(bump.outputs['Normal'],nodes.get('Principled BSDF').inputs['Normal'])
 s.render.resolution_x=2200;s.render.resolution_y=1350;s.render.resolution_percentage=100;s.render.film_transparent=False;s.cycles.samples=64
-pref=bpy.context.preferences.addons['cycles'].preferences;pref.compute_device_type='OPTIX';pref.get_devices()
-for d in pref.devices:d.use=d.type=='OPTIX'
+pref=bpy.context.preferences.addons['cycles'].preferences;pref.compute_device_type='HIP';pref.get_devices()
+for d in pref.devices:d.use=d.type=='HIP'
 s.cycles.device='GPU';s.render.image_settings.file_format='PNG';s.render.filepath=str(R/'outputs/landing-build/macro.png');bpy.ops.render.render(write_still=True)
 print('MACRO_RENDERED')

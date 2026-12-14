@@ -18,8 +18,8 @@ with bpy.data.libraries.load(str(O/'infinity.blend'),link=False) as (a,b):b.obje
 for ob in b.objects:s.collection.objects.link(ob)
 s.world=b.worlds[0];s.camera=bpy.data.objects['Hero camera'];s.camera.data.ortho_scale=7.2
 s.render.engine='CYCLES';s.cycles.samples=16;s.cycles.use_denoising=True
-pref=bpy.context.preferences.addons['cycles'].preferences;pref.compute_device_type='OPTIX';pref.get_devices()
-for d in pref.devices:d.use=d.type=='OPTIX'
+pref=bpy.context.preferences.addons['cycles'].preferences;pref.compute_device_type='HIP';pref.get_devices()
+for d in pref.devices:d.use=d.type=='HIP'
 s.cycles.device='GPU';s.view_settings.view_transform='AgX';s.render.resolution_x=512;s.render.resolution_y=512;s.render.resolution_percentage=100;s.render.film_transparent=True
 for name,loc in [('hero',(.5,-12,3.1)),('front',(0,-12,0)),('back',(0,12,0)),('left',(-12,0,0)),('right',(12,0,0)),('top',(0,0,12))]:
  s.camera.location=loc;s.camera.rotation_euler=(-s.camera.location).to_track_quat('-Z','Y').to_euler();s.render.filepath=str(O/f'import-{name}.png');bpy.ops.render.render(write_still=True)
